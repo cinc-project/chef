@@ -42,11 +42,17 @@ Dir["#{gem_home}/bundler/gems/*"].each do |gempath|
     # Without --ignore-dependencies, gem install falls back to rubygems.org and installs
     # the wrong gem version with different dependency constraints (e.g. rest-client on
     # rubygems.org requires http-accept >= 1.7.0, < 2.0 instead of ~> 2.1.0).
-    # Use --ignore-dependencies on AIX since all deps are already installed by bundle install.
-    # Ohai's dependencies are already bundled; resolving them again on SLES 12
-    # installs an incompatible ffi and produces conflicting AppBundler pins.
-    skip_dependencies = RUBY_PLATFORM.include?("aix") || (gem_name == "ohai" && sles_12?)
-    install_flags = skip_dependencies ? "--ignore-dependencies --no-document" : "--conservative --minimal-deps --no-document"
+    # On Windows the remote fallback fails outright: bare RubyGems uses Ruby's built-in
+    # openssl gem, which predates the omnibus openssl and won't load. All deps are already
+    # bundled there and on AIX, so --local (not just --ignore-dependencies) keeps RubyGems offline.
+    # Resolving Ohai's deps again on SLES 12 installs an incompatible ffi.
+    install_flags = if RUBY_PLATFORM.include?("aix") || RUBY_PLATFORM =~ /mswin|mingw|windows/
+                      "--local --ignore-dependencies --no-document"
+                    elsif gem_name == "ohai" && sles_12?
+                      "--ignore-dependencies --no-document"
+                    else
+                      "--conservative --minimal-deps --no-document"
+                    end
     system("gem install #{gem_name}*.gem #{install_flags}") or raise "gem install failed"
   end
 end
