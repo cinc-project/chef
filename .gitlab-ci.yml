@@ -11,6 +11,8 @@ server-testing:
   stage: test
   variables:
     CINC_REF: $CI_COMMIT_REF_NAME
+    # Makes the harness treat this run as a merge request pipeline
+    MR_PIPELINE: "true"
     # XXX: Temporary for debugging
     OMNIBUS_LOG_LEVEL: debug
   trigger:
