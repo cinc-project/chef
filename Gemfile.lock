@@ -146,9 +146,48 @@ PATH
       concurrent-ruby
 
 GEM
+  remote: https://rubygems.cinc.sh/
+  specs:
+    chef-zero (15.1.11)
+      ffi-yajl (>= 2.2, < 4.0)
+      hashie (>= 2.0, < 6.0)
+      mixlib-log (>= 2.0, < 4.0)
+      rack (~> 3.2, >= 3.2.6)
+      rackup (~> 2.3, >= 2.3.1)
+      uuidtools (>= 2.1, < 4.0)
+      webrick
+    cinc-auditor-core-bin (5.24.24)
+      inspec-core (= 5.24.24)
+    inspec-core (5.24.24)
+      addressable (~> 2.9)
+      chef-telemetry (~> 1.0, >= 1.0.8)
+      cookstyle
+      faraday (>= 1, < 3)
+      faraday-follow_redirects (~> 0.3)
+      hashie (>= 3.4, < 6.0)
+      license-acceptance (>= 0.2.13, < 3.0)
+      method_source (>= 0.8, < 2.0)
+      mixlib-log (~> 3.0, < 3.2)
+      multipart-post (~> 2.0)
+      parallel (~> 1.9)
+      parslet (>= 1.5, < 3.0)
+      pry (~> 0.13)
+      public_suffix (>= 2.0.2, < 7.0)
+      rspec (>= 3.9, <= 3.14)
+      rspec-its (>= 1.2, < 3.0)
+      rubyzip (>= 2.4.1, < 4.0)
+      semverse (~> 3.0)
+      sslshake (~> 1.2)
+      thor (>= 0.20, < 1.5.0)
+      tomlrb (>= 1.2, < 2.1)
+      train-core (~> 3.16, >= 3.16.1)
+      tty-prompt (~> 0.17)
+      tty-table (~> 0.10)
+
+GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.0)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     appbundler (0.13.4)
       mixlib-cli (>= 1.4, < 3.0)
@@ -208,21 +247,13 @@ GEM
       chef-winrm (>= 2.3.11)
       chef-winrm-fs (>= 1.3.7)
       erubi (~> 1.8)
-    chef-winrm-fs (1.4.2)
+    chef-winrm-fs (1.4.4)
       benchmark (~> 0.5.0)
       chef-winrm (~> 2.4)
       csv (~> 3.3)
       erubi (>= 1.7)
       logging (>= 1.6.1, < 3.0)
-      rubyzip (~> 2.0)
-    chef-zero (15.1.11)
-      ffi-yajl (>= 2.2, < 4.0)
-      hashie (>= 2.0, < 6.0)
-      mixlib-log (>= 2.0, < 4.0)
-      rack (~> 3.2, >= 3.2.6)
-      rackup (~> 2.3, >= 2.3.1)
-      uuidtools (>= 2.1, < 4.0)
-      webrick
+      rubyzip (~> 3.4)
     cheffish (17.1.8)
       chef-utils (>= 17.0)
       chef-zero (>= 14.0)
@@ -252,7 +283,7 @@ GEM
       logger
     faraday-follow_redirects (0.5.0)
       faraday (>= 1, < 3)
-    faraday-net_http (3.4.2)
+    faraday-net_http (3.4.4)
       net-http (~> 0.5)
     fauxhai-ng (9.3.0)
       net-ssh
@@ -278,37 +309,10 @@ GEM
     httpclient (2.9.0)
       mutex_m
     iniparse (1.5.0)
-    inspec-core (5.24.24)
-      addressable (~> 2.9)
-      chef-telemetry (~> 1.0, >= 1.0.8)
-      cookstyle
-      faraday (>= 1, < 3)
-      faraday-follow_redirects (~> 0.3)
-      hashie (>= 3.4, < 6.0)
-      license-acceptance (>= 0.2.13, < 3.0)
-      method_source (>= 0.8, < 2.0)
-      mixlib-log (~> 3.0, < 3.2)
-      multipart-post (~> 2.0)
-      parallel (~> 1.9)
-      parslet (>= 1.5, < 3.0)
-      pry (~> 0.13)
-      public_suffix (>= 2.0.2, < 7.0)
-      rspec (>= 3.9, <= 3.14)
-      rspec-its (>= 1.2, < 3.0)
-      rubyzip (>= 1.2.2, < 4.0)
-      semverse (~> 3.0)
-      sslshake (~> 1.2)
-      thor (>= 0.20, < 1.5.0)
-      tomlrb (>= 1.2, < 2.1)
-      train-core (~> 3.16, >= 3.16.1)
-      tty-prompt (~> 0.17)
-      tty-table (~> 0.10)
-    inspec-core-bin (5.24.24)
-      inspec-core (= 5.24.24)
     ipaddress (0.8.3)
     iso8601 (0.13.0)
     jmespath (1.6.2)
-    json (2.19.9)
+    json (2.21.2)
     language_server-protocol (3.17.0.5)
     libyajl2 (2.1.0)
     license-acceptance (2.1.13)
@@ -354,11 +358,12 @@ GEM
       connection_pool (>= 2.2.4, < 4)
     net-protocol (0.2.2)
       timeout
-    net-scp (4.1.0)
-      net-ssh (>= 2.6.5, < 8.0.0)
-    net-sftp (4.0.0)
-      net-ssh (>= 5.0.0, < 8.0.0)
-    net-ssh (7.3.2)
+    net-scp (4.2.2)
+      net-ssh (>= 2.6.5, < 9.0.0)
+    net-sftp (4.2.0)
+      net-ssh (>= 5.0.0, < 9.0.0)
+    net-ssh (7.3.10)
+      logger
     netrc (0.11.0)
     nori (2.7.0)
       bigdecimal
@@ -384,7 +389,7 @@ GEM
       pry (~> 0.13)
     public_suffix (6.0.2)
     racc (1.8.1)
-    rack (3.2.6)
+    rack (3.2.9)
     rackup (2.3.1)
       rack (>= 3)
     rainbow (3.1.1)
@@ -423,9 +428,9 @@ GEM
       parser (>= 3.3.7.2)
       prism (~> 1.7)
     ruby-progressbar (1.13.0)
-    rubyntlm (0.6.5)
+    rubyntlm (0.6.8)
       base64
-    rubyzip (2.4.1)
+    rubyzip (3.7.1)
     semverse (3.0.2)
     socksify (1.8.1)
     sslshake (1.3.1)
@@ -524,6 +529,7 @@ PLATFORMS
   x64-mingw-ucrt
 
 DEPENDENCIES
+  addressable (>= 2.9.2)
   appbundler
   byebug (< 13)
   chef!
@@ -531,23 +537,28 @@ DEPENDENCIES
   chef-config!
   chef-utils!
   chef-vault
+  chef-zero!
   cheffish (>= 17)
+  cinc-auditor-core-bin (>= 5, < 6)!
   cookstyle (~> 8.6)
   crack (< 1.0.2)
   ed25519 (~> 1.2)
   fauxhai-ng
   ffi (>= 1.15.5, <= 1.18.0)
-  inspec-core-bin (~> 5.24, < 6)
+  net-ssh (>= 7.3.8)
   ohai!
   openssl (= 3.3.3)
   pry (= 0.15.2)
   pry-byebug (< 3.12)
   pry-stack_explorer
+  rack (>= 3.2.8)
   rake (>= 12.3.3)
   rb-readline
   rest-client!
   rspec
   ruby-shadow!
+  rubyntlm (>= 0.6.8)
+  rubyzip (>= 3.4)
   webmock
 
 BUNDLED WITH
