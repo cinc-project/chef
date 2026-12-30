@@ -29,7 +29,7 @@ GEM
 GEM
   remote: https://rubygems.org/
   specs:
-    addressable (2.9.0)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     artifactory (3.0.17)
     ast (2.4.3)
@@ -208,13 +208,13 @@ GEM
       chef-winrm (>= 2.3.11)
       chef-winrm-fs (>= 1.3.7)
       erubi (~> 1.8)
-    chef-winrm-fs (1.4.2)
+    chef-winrm-fs (1.4.4)
       benchmark (~> 0.5.0)
       chef-winrm (~> 2.4)
       csv (~> 3.3)
       erubi (>= 1.7)
       logging (>= 1.6.1, < 3.0)
-      rubyzip (~> 2.0)
+      rubyzip (~> 3.4)
     chef-zero (15.1.11)
       ffi-yajl (>= 2.2, < 4.0)
       hashie (>= 2.0, < 6.0)
@@ -245,7 +245,7 @@ GEM
       logger
     faraday-follow_redirects (0.5.0)
       faraday (>= 1, < 3)
-    faraday-http-cache (2.7.0)
+    faraday-http-cache (3.0.1)
       faraday (>= 0.8)
     faraday-net_http (3.4.4)
       net-http (~> 0.5)
@@ -310,7 +310,7 @@ GEM
       reline (>= 0.4.2)
     iso8601 (0.13.0)
     jmespath (1.6.2)
-    json (2.21.1)
+    json (2.21.2)
     kitchen-vagrant (2.2.1)
       test-kitchen (>= 1.4, < 5)
     language_server-protocol (3.17.0.6)
@@ -335,7 +335,7 @@ GEM
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
     mime-types-data (3.2026.0701)
-    minitar (1.1.0)
+    minitar (1.2.1)
     mixlib-archive (1.3.3)
       mixlib-log
     mixlib-authentication (3.0.10)
@@ -373,7 +373,8 @@ GEM
       net-ssh (>= 2.6.5, < 8.0.0)
     net-sftp (4.0.0)
       net-ssh (>= 5.0.0, < 8.0.0)
-    net-ssh (7.3.3)
+    net-ssh (7.3.11)
+      logger
     net-ssh-gateway (2.0.0)
       net-ssh (>= 4.0.0)
     netrc (0.11.0)
@@ -422,7 +423,7 @@ GEM
     pstore (0.1.4)
     public_suffix (7.0.5)
     racc (1.8.1)
-    rack (3.2.6)
+    rack (3.2.9)
     rackup (2.3.1)
       rack (>= 3)
     rainbow (3.1.1)
@@ -430,7 +431,7 @@ GEM
       logger
       prism (>= 1.6.0)
       tsort
-    rdoc (8.0.0)
+    rdoc (8.2.0)
       erb
       prism (>= 1.6.0)
       rbs (>= 4.0.0)
@@ -482,9 +483,9 @@ GEM
       parser (>= 3.3.7.2)
       prism (~> 1.7)
     ruby-progressbar (1.13.0)
-    rubyntlm (0.6.5)
+    rubyntlm (0.6.8)
       base64
-    rubyzip (2.4.1)
+    rubyzip (3.10.2)
     sawyer (0.9.3)
       addressable (>= 2.3.5)
       faraday (>= 0.17.3, < 3)
@@ -607,10 +608,11 @@ GEM
       nori (~> 2.0, >= 2.7.1)
       rexml (~> 3.0)
       rubyntlm (~> 0.6.0, >= 0.6.3)
-    winrm-fs (1.3.5)
-      erubi (~> 1.8)
-      logging (>= 1.6.1, < 3.0)
-      rubyzip (~> 2.0)
+    winrm-fs (1.3.7)
+      benchmark
+      csv (~> 3.3)
+      logger
+      rubyzip (~> 3.4)
       winrm (~> 2.0)
     wisper (2.0.1)
     wmi-lite (1.0.7)
