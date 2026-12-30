@@ -14,12 +14,13 @@ gem "zlib", ">= 3.2.3"
 # CVE-2026-41316 (CVSS 8.1): ERB @_init deserialization guard bypass via def_method/def_module/def_class.
 # Versions <= 6.0.3 are affected. Fixed in 4.0.3.1, 4.0.4.1, 6.0.1.1, and 6.0.4.
 gem "erb", ">= 4.0.4.1"
-# CVE-2026-85396 (GHSA-47m2-wp7j-p9vc): rubyzip path traversal.
-# Versions < 3.4.0 are affected. Fixed in 3.4.0.
-gem "rubyzip", ">= 3.4"
+# CVE-2026-85396 (GHSA-47m2-wp7j-p9vc) path traversal, fixed in 3.4.0, and zip
+# bombs (GHSA-fmhr-2h97-2qjq, GHSA-9xw7-rf29-fwjf), fixed in 3.9.0 and 3.10.0.
+# 3.10.2 completes the next round (GHSA-6vq2-q327-4f65 and others).
+gem "rubyzip", ">= 3.10.2"
 # GHSA-qq38-m9mg-xjj5 and six more: addressable URI and template advisories.
-# Fixed in 2.9.1; 2.9.2 also fixes 2.9.1's IDNA slowdown.
-gem "addressable", ">= 2.9.2"
+# Fixed in 2.9.1; 2.10.0 fixes the next round (GHSA-mrrj-5mhw-rcf2 and others).
+gem "addressable", ">= 2.10.0"
 # GHSA-cx24-f932-rr55: rubyntlm NTLMv2 verification bypass. Fixed in 0.6.6;
 # 0.6.6 and 0.6.7 shipped broken, so 0.6.8 is the floor.
 gem "rubyntlm", ">= 0.6.8"
