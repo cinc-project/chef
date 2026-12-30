@@ -18,7 +18,7 @@ end
 
 # Install gems from git repos.  This makes the assumption that there is a <gem_name>.gemspec and
 # you can simply gem build + gem install the resulting gem, so nothing fancy.  This does not use
-# rake install since we need --conservative --minimal-deps in order to not install duplicate gems.
+# rake install since Bundler has already installed their dependencies.
 #
 Dir["#{gem_home}/bundler/gems/*"].each do |gempath|
   matches = File.basename(gempath).match(/.*-[A-Fa-f0-9]{12}/)
@@ -45,13 +45,14 @@ Dir["#{gem_home}/bundler/gems/*"].each do |gempath|
     # On Windows the remote fallback fails outright: bare RubyGems uses Ruby's built-in
     # openssl gem, which predates the omnibus openssl and won't load. All deps are already
     # bundled there and on AIX, so --local (not just --ignore-dependencies) keeps RubyGems offline.
-    # Resolving Ohai's deps again on SLES 12 installs an incompatible ffi.
+    # Bundler already installed every dependency. Resolving them again pulls
+    # precompiled gems, which cannot find the libraries under install_dir.
     install_flags = if RUBY_PLATFORM.include?("aix") || RUBY_PLATFORM =~ /mswin|mingw|windows/
                       "--local --ignore-dependencies --no-document"
                     elsif gem_name == "ohai" && sles_12?
                       "--ignore-dependencies --no-document"
                     else
-                      "--conservative --minimal-deps --no-document"
+                      "--ignore-dependencies --no-document"
                     end
     system("gem install #{gem_name}*.gem #{install_flags}") or raise "gem install failed"
   end
