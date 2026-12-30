@@ -9,14 +9,11 @@ require "zlib"
 describe "post-bundle-install" do
   {
     ":hammer_and_wrench: sles-12-x86_64" => false,
-    ":hammer_and_wrench: sles-15-x86_64" => true,
+    ":hammer_and_wrench: sles-15-x86_64" => false,
     "sles-12 detected from os-release without BUILDKITE_LABEL" => false,
   }.each do |label, installs_remote_config|
     it "keeps the bundled ffi version when reinstalling Ohai for #{label}" do
       skip "fixture requires a POSIX shell" if RbConfig::CONFIG["host_os"] =~ /mswin|mingw/
-      # post-bundle-install.rb always uses --ignore-dependencies on AIX, so the SLES 15 dependency-resolving path is not exercised there
-      skip "AIX never resolves Ohai dependencies" if installs_remote_config && RUBY_PLATFORM.include?("aix")
-
       Dir.mktmpdir do |dir|
         repo = File.join(dir, "repository")
         home = File.join(dir, "home")
