@@ -21,9 +21,12 @@ gem "unf_ext"
 # release with the GHSA-p8jg-8p9f-pgmr / GHSA-c33f-42f2-gwcc cache fixes.
 gem "faraday-http-cache", ">= 2.8.0"
 
-# addressable 2.9.1 fixes seven URI and template advisories (GHSA-qq38-m9mg-xjj5
-# and others); 2.9.2 also fixes 2.9.1's IDNA slowdown.
-gem "addressable", ">= 2.9.2"
+# addressable 2.10.0 fixes fifteen more advisories on top of 2.9.1's seven, none
+# above Medium (CVE-2026-141525 to -141528, CVE-2026-141538 and others).
+gem "addressable", ">= 2.10.0"
+# rubyzip 3.7.1 to 3.10.2 fix twelve advisories for crafted zip files, three of them
+# High (GHSA-fmhr-2h97-2qjq, GHSA-9xw7-rf29-fwjf, GHSA-6vq2-q327-4f65).
+gem "rubyzip", ">= 3.10.2"
 # rubyntlm 0.6.6 fixes the NTLMv2 verification bypass (GHSA-cx24-f932-rr55);
 # 0.6.6 and 0.6.7 shipped broken, so 0.6.8 is the floor.
 gem "rubyntlm", ">= 0.6.8"
